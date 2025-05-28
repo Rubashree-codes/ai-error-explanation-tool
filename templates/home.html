@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}SnakyFix - AI-Powered Python Debugger{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="row align-items-center min-vh-100 py-5">
+        <div class="col-lg-6">
+            <div class="text-center text-lg-start">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-bug text-primary me-3"></i>
+                    Fix Your Python Code with AI
+                </h1>
+                <p class="lead mb-4">
+                    SnakyFix is an intelligent Python code debugger that uses AI to analyze your code, 
+                    detect errors, and provide detailed explanations with suggested fixes.
+                </p>
+                
+                <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+                    <a href="{{ url_for('debug') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-code me-2"></i>Start Debugging
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="text-center">
+                <!-- Code Preview -->
+                <div class="card bg-dark border-secondary">
+                    <div class="card-header">
+                        <small class="text-muted">
+                            <i class="fas fa-terminal me-2"></i>code_analyzer.py
+                        </small>
+                    </div>
+                    <div class="card-body text-start">
+                        <pre class="text-success mb-0"><code>def analyze_code(code):
+    try:
+        ast.parse(code)
+        return {'has_errors': False}
+    except SyntaxError as e:
+        return {
+            'has_errors': True,
+            'error_details': {
+                'message': str(e.msg),
+                'line_number': e.lineno
+            }
+        }</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Powerful Debugging Features</h2>
+                <p class="lead text-muted">Everything you need to debug Python code efficiently</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 bg-dark">
+                    <div class="card-body text-center">
+                        <div class="rounded-circle bg-primary d-inline-flex p-3 mb-3">
+                            <i class="fas fa-search-plus fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title">Syntax Analysis</h5>
+                        <p class="card-text text-muted">
+                            Instantly detect syntax errors, indentation issues, and other common Python mistakes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 bg-dark">
+                    <div class="card-body text-center">
+                        <div class="rounded-circle bg-success d-inline-flex p-3 mb-3">
+                            <i class="fas fa-robot fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title">AI-Powered Debugging</h5>
+                        <p class="card-text text-muted">
+                            Get intelligent explanations and suggested fixes powered by advanced AI technology.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 bg-dark">
+                    <div class="card-body text-center">
+                        <div class="rounded-circle bg-info d-inline-flex p-3 mb-3">
+                            <i class="fas fa-project-diagram fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title">Visual Flowcharts</h5>
+                        <p class="card-text text-muted">
+                            Generate and download visual flowcharts to understand your code structure better.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 bg-dark">
+                    <div class="card-body text-center">
+                        <div class="rounded-circle bg-warning d-inline-flex p-3 mb-3">
+                            <i class="fas fa-history fa-2x text-white"></i>
+                        </div>
+                        <h5 class="card-title">Code History</h5>
+                        <p class="card-text text-muted">
+                            Save and revisit your debugging sessions with automatic code history tracking.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">How It Works</h2>
+                <p class="lead text-muted">Debug your Python code in three simple steps</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-white">1</span>
+                    </div>
+                    <h5>Paste Your Code</h5>
+                    <p class="text-muted">Copy and paste your Python code into our intelligent code editor.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-white">2</span>
+                    </div>
+                    <h5>AI Analysis</h5>
+                    <p class="text-muted">Our AI analyzes your code for errors and generates detailed explanations.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-white">3</span>
+                    </div>
+                    <h5>Get Solutions</h5>
+                    <p class="text-muted">Receive instant fixes, flowcharts, and downloadable visual representations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 text-center">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-4">Ready to Debug Smarter?</h2>
+                <p class="lead mb-4">
+                    Join developers who are already using SnakyFix to write better Python code faster.
+                </p>
+                
+                <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('debug') }}" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-rocket me-2"></i>Get Started Now
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg px-5">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up Free
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
